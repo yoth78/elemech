@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Scandinavian Minimalist Design System ── */
+
+@layer base {
+  :root {
+    /* Near-white, airy backgrounds */
+    --background: 0 0% 98%;
+    --foreground: 0 0% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 12%;
+
+    /* Refined teal accent — Grundfos-inspired */
+    --primary: 180 42% 28%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 12%;
+
+    /* Warm grey tones */
+    --muted: 40 7% 95%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 180 42% 28%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 40 6% 90%;
+    --input: 40 6% 90%;
+    --ring: 180 42% 28%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 220 20% 7%;
+    --foreground: 0 0% 93%;
+    --card: 220 18% 10%;
+    --card-foreground: 0 0% 93%;
+    --popover: 220 18% 10%;
+    --popover-foreground: 0 0% 93%;
+    --primary: 174 55% 45%;
+    --primary-foreground: 220 20% 7%;
+    --secondary: 220 15% 15%;
+    --secondary-foreground: 0 0% 93%;
+    --muted: 220 15% 15%;
+    --muted-foreground: 0 0% 55%;
+    --accent: 174 55% 45%;
+    --accent-foreground: 220 20% 7%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 93%;
+    --border: 220 15% 18%;
+    --input: 220 15% 18%;
+    --ring: 174 55% 45%;
+  }
+}
+
+/* ── Typography ── */
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #fafaf8;
+  color: #1a1a1a;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.dark body, html.dark body {
+  background-color: #0d1117;
+  color: #ededed;
+}
+
+/* ── Scandinavian Selection ── */
+::selection {
+  background-color: rgba(38, 115, 101, 0.15);
+  color: #1a1a1a;
+}
+
+.dark ::selection {
+  background-color: rgba(56, 178, 155, 0.2);
+  color: #ededed;
+}
+
+/* ── Minimal Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1d1c7;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b0b0a5;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #2a2f38;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3a3f48;
+}
+
+/* ── Utility: subtle hover lift ── */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+.dark .hover-lift:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* ── Fade-in animation ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* ── Marquee Keyframes ── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100% - var(--gap))); }
+}
+.animate-marquee {
+  animation: marquee var(--duration) linear infinite;
+}
+
+/* ── Shimmer slide for button ── */
+@keyframes shimmer-slide {
+  to { transform: translateX(100%); }
+}
+@keyframes spin-around {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.animate-shimmer-slide {
+  animation: shimmer-slide var(--speed) ease-in-out infinite;
+}
+.animate-spin-around {
+  animation: spin-around var(--speed) linear infinite;
+}
+
+/* ── Print ── */
+@media print {
+  body { background: white; color: black; }
+  .no-print { display: none !important; }
+}
