@@ -1,20 +1,16 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, FileText } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { COMPANY_INFO, METRICS } from "@/data/companyData";
 
-interface HeroSectionProps {
-  onOpenProfile: () => void;
-}
-
-export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenProfile }) => {
+export const HeroSection: React.FC = () => {
   return (
     <section className="relative min-h-[92vh] flex items-center overflow-hidden">
       {/* Full-bleed background image */}
       <div className="absolute inset-0">
         <img
-          src="/assets/images/about-hero.jpg"
-          alt="Elemech engineering site"
+          src="/assets/images/field/solar-field-highlands.jpg"
+          alt="Elemech solar water pumping field installation"
           className="w-full h-full object-cover"
         />
         {/* Scandinavian clean overlay — light/dark adaptive */}
@@ -26,26 +22,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenProfile }) => {
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 w-full py-16 lg:py-20">
         <div className="max-w-3xl">
-          {/* Minimal badge */}
-          <div className="inline-flex items-center gap-2 mb-8">
-            <span className="w-8 h-px bg-[#267365] dark:bg-[#38b29b]" />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#267365] dark:text-[#38b29b]">
-              Licensed Electro-Mechanical Engineering
-            </span>
-          </div>
-
           {/* Bold headline — large, clean, dark */}
-          <h1 className="text-[clamp(2.5rem,5vw,4.5rem)] font-extrabold tracking-[-0.03em] text-[#1a1a1a] dark:text-white leading-[1.05] mb-6">
-            Water & Energy
+          <h1 className="text-[clamp(2rem,4.2vw,3.75rem)] font-extrabold tracking-[-0.03em] text-[#1a1a1a] dark:text-white leading-[1.08] mb-6">
+            Electro-Mechanical System,
             <br />
-            Infrastructure
+            Solar Water Pumping &amp;
             <br />
-            <span className="text-[#267365] dark:text-[#38b29b]">Engineered.</span>
+            <span className="text-[#267365] dark:text-[#38b29b]">Clean Energy Solution Provider</span>
           </h1>
 
           {/* Clean subtitle */}
-          <p className="text-base sm:text-lg text-[#555] dark:text-[#999] leading-relaxed max-w-lg mb-10 font-light">
-            {COMPANY_INFO.shortName} delivers certified electro-mechanical systems — water pumping, solar energy, treatment, fire protection, HVAC, and generators — across Ethiopia.
+          <p className="text-base sm:text-lg text-[#555] dark:text-[#999] leading-relaxed max-w-xl mb-10 font-light">
+            {COMPANY_INFO.shortName} delivers certified electro-mechanical systems — water pumping, solar energy, water treatment, fire protection, HVAC, and generators — across Ethiopia.
           </p>
 
           {/* Minimal CTAs — two clean buttons */}
@@ -57,13 +45,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenProfile }) => {
               <span>Explore Projects</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
-            <button
-              onClick={onOpenProfile}
+            <Link
+              to="/contact"
               className="inline-flex items-center gap-2.5 px-6 py-3 border border-[#d0d0c8] dark:border-[#2a2f38] text-[#333] dark:text-[#ccc] text-sm font-medium rounded-lg hover:border-[#267365] dark:hover:border-[#38b29b] hover:text-[#267365] dark:hover:text-[#38b29b] transition-all"
             >
-              <FileText className="w-4 h-4" />
-              <span>Company Profile</span>
-            </button>
+              <span>Get a Quote</span>
+            </Link>
           </div>
 
           {/* Stats row — clean 4-column engineering metrics */}

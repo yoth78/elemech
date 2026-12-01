@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Camera, ZoomIn, X, MapPin, ArrowRight } from "lucide-react";
+import { ZoomIn, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
 interface GalleryItem {
@@ -8,7 +8,6 @@ interface GalleryItem {
   category: "water" | "solar" | "treatment" | "fire" | "hvac" | "power" | "control";
   categoryLabel: string;
   image: string;
-  location: string;
   caption: string;
   tag: string;
 }
@@ -32,93 +31,111 @@ export const GalleryPage: React.FC = () => {
   const galleryItems: GalleryItem[] = [
     {
       id: "gal-1",
-      title: "Commercial Multi-Stage Booster Pumping Skid",
+      title: "Triplex Vertical Multi-Stage Booster Skid",
       category: "water",
       categoryLabel: "Water Pumping",
-      image: "/assets/images/water-pump.jpg",
-      location: "Addis Ababa, Ethiopia",
-      caption: "Triplex variable-speed constant pressure booster skid configured for multi-story hospitality distribution.",
+      image: "/assets/images/field/booster-pump-skid.jpg",
+      caption: "Three-pump vertical multi-stage stainless steel booster skid with galvanized manifold, isolation gate valves, and pressure gauge.",
       tag: "Hydraulic Assembly",
     },
     {
       id: "gal-2",
-      title: "Deep-Well Solar Borehole Pumping Array",
-      category: "solar",
-      categoryLabel: "Solar Energy",
-      image: "/assets/images/solar.jpg",
-      location: "Oromia Region",
-      caption: "High-yield Lorentz submersible pump powered by Tier-1 Longi monocrystalline solar photovoltaic array.",
-      tag: "Renewable Power",
+      title: "Booster Control Panel & Stainless Tank Assembly",
+      category: "control",
+      categoryLabel: "Control Systems",
+      image: "/assets/images/field/booster-panel-tank.jpg",
+      caption: "Custom wired motor control panel integrated with a triplex booster skid and modular stainless steel water storage tank.",
+      tag: "Pump & Control",
     },
     {
       id: "gal-3",
+      title: "Institutional Ground-Mounted Solar PV Array",
+      category: "solar",
+      categoryLabel: "Solar Pumping",
+      image: "/assets/images/field/solar-array-institutional.jpg",
+      caption: "Ground-mounted monocrystalline photovoltaic array engineered for reliable clean energy and solar water pumping.",
+      tag: "Solar Array",
+    },
+    {
+      id: "gal-4",
+      title: "Fenced Solar Water Pumping Station",
+      category: "solar",
+      categoryLabel: "Solar Pumping",
+      image: "/assets/images/field/solar-field-highlands.jpg",
+      caption: "Complete fenced solar PV array alongside concrete reservoir tank and pump house delivering zero-fuel community water access.",
+      tag: "Turnkey Solar",
+    },
+    {
+      id: "gal-5",
+      title: "Solar Inverter Commissioning & Operator Training",
+      category: "solar",
+      categoryLabel: "Field Commissioning",
+      image: "/assets/images/field/solar-commissioning-team.jpg",
+      caption: "Elemech field engineers inspecting the solar pumping inverter and combiner enclosure with local site operators.",
+      tag: "Commissioning",
+    },
+    {
+      id: "gal-6",
+      title: "Large-Scale Solar Pumping Array",
+      category: "solar",
+      categoryLabel: "Solar Energy",
+      image: "/assets/images/field/solar-array-rural.jpg",
+      caption: "Galvanized steel solar mounting structure on concrete footings supplying off-grid borehole pumping power.",
+      tag: "Off-Grid Solar",
+    },
+    {
+      id: "gal-7",
+      title: "Community Solar PV Installation",
+      category: "solar",
+      categoryLabel: "Solar Energy",
+      image: "/assets/images/field/solar-hillside-array.jpg",
+      caption: "Multi-row fenced solar photovoltaic array providing clean water pumping energy.",
+      tag: "Renewable Power",
+    },
+    {
+      id: "gal-8",
       title: "Industrial Reverse Osmosis (RO) Membrane Plant",
       category: "treatment",
       categoryLabel: "Water Treatment",
       image: "/assets/images/treatment.jpg",
-      location: "Bishoftu Industrial Zone",
       caption: "Multi-stage desalination and mineral assay plant delivering 25,000 L/Day of purified process water.",
       tag: "Filtration & RO",
     },
     {
-      id: "gal-4",
-      title: "NFPA-Certified Wet Fire Protection Skid",
+      id: "gal-9",
+      title: "NFPA-Compliant Wet Fire Protection Skid",
       category: "fire",
       categoryLabel: "Fire Safety",
       image: "/assets/images/firefighting.jpg",
-      location: "Bole District, Addis Ababa",
       caption: "Listed diesel engine main fire pump, electric motor standby, and jockey pump assembly with automated control panel.",
       tag: "Life Safety",
     },
     {
-      id: "gal-5",
+      id: "gal-10",
       title: "Central Air Handling Unit (AHU) & Ventilation Network",
       category: "hvac",
       categoryLabel: "HVAC Climate",
       image: "/assets/images/hvac.jpg",
-      location: "Addis Ababa Complex",
       caption: "Galvanized air duct distribution network with sterile filtration for commercial climate control.",
       tag: "Climate & Air",
     },
     {
-      id: "gal-6",
+      id: "gal-11",
       title: "Soundproofed Silent Diesel Generator & ATS",
       category: "power",
       categoryLabel: "Power Generation",
       image: "/assets/images/generator.jpg",
-      location: "Hawassa Corridor",
-      caption: "Perkins-powered prime standby power plant equipped with automated mains failure (AMF) transfer switch.",
+      caption: "Prime standby diesel generator plant equipped with automated mains failure (AMF) transfer switch.",
       tag: "Auxiliary Power",
     },
     {
-      id: "gal-7",
-      title: "Intelligent VFD Motor Control Center (MCC)",
-      category: "control",
-      categoryLabel: "Control Systems",
-      image: "/assets/images/control-board.jpg",
-      location: "Addis Ababa Workshop",
-      caption: "Custom wired electrical distribution cabinet featuring surge protection, phase loss safety, and automated motor sequencing.",
-      tag: "Electrical Engineering",
-    },
-    {
-      id: "gal-8",
-      title: "Turnkey Electro-Mechanical Field Commissioning",
+      id: "gal-12",
+      title: "Turnkey Electro-Mechanical Field Installation",
       category: "water",
       categoryLabel: "Field Installation",
       image: "/assets/images/about.jpg",
-      location: "Regional Project Site",
-      caption: "Elemech certified technicians executing on-site pressure tests and hydraulic balancing.",
+      caption: "Elemech field technicians executing on-site pressure tests and hydraulic balancing.",
       tag: "Field Deployment",
-    },
-    {
-      id: "gal-9",
-      title: "Renewable Off-Grid Community Water Station",
-      category: "solar",
-      categoryLabel: "Solar Energy",
-      image: "/assets/images/about-hero.jpg",
-      location: "Eastern Regional State",
-      caption: "Off-grid rural water supply infrastructure providing zero-diesel operating expenses for over 4,500 beneficiaries.",
-      tag: "Off-Grid Solar",
     },
   ];
 
@@ -195,11 +212,7 @@ export const GalleryPage: React.FC = () => {
                   {item.tag}
                 </div>
 
-                <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-white text-xs">
-                  <div className="flex items-center gap-1.5 font-medium truncate max-w-[80%]">
-                    <MapPin className="w-3.5 h-3.5 text-[#38b29b] shrink-0" />
-                    <span className="truncate">{item.location}</span>
-                  </div>
+                <div className="absolute bottom-3.5 right-3.5 flex items-center justify-end text-white text-xs">
                   <div className="w-7 h-7 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 group-hover:bg-[#267365] group-hover:text-white transition-colors">
                     <ZoomIn className="w-3.5 h-3.5" />
                   </div>
@@ -249,11 +262,8 @@ export const GalleryPage: React.FC = () => {
 
             <div className="p-6 sm:p-8 space-y-4">
               <div>
-                <div className="flex items-center gap-2 text-xs text-[#267365] dark:text-[#38b29b] mb-1">
-                  <MapPin className="w-3.5 h-3.5" />
-                  <span>{selectedPhoto.location}</span>
-                  <span className="text-[#ccc] dark:text-[#444]">·</span>
-                  <span className="text-[#999]">{selectedPhoto.categoryLabel}</span>
+                <div className="text-xs font-semibold text-[#267365] dark:text-[#38b29b] uppercase tracking-wider mb-1">
+                  {selectedPhoto.categoryLabel}
                 </div>
                 <h3 className="text-2xl font-bold text-[#1a1a1a] dark:text-white">
                   {selectedPhoto.title}

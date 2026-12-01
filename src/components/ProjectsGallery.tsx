@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { MapPin, Building, ArrowRight } from "lucide-react";
+import { Building, ArrowRight } from "lucide-react";
 import { PROJECTS, ProjectItem } from "@/data/companyData";
 
 export const ProjectsGallery: React.FC = () => {
@@ -22,7 +22,7 @@ export const ProjectsGallery: React.FC = () => {
     { id: "all", label: "All" },
     { id: "water", label: "Water" },
     { id: "solar", label: "Solar" },
-    { id: "treatment", label: "Treatment" },
+    { id: "treatment", label: "Water Treatment" },
     { id: "fire", label: "Fire" },
     { id: "hvac", label: "HVAC" },
   ];
@@ -42,7 +42,7 @@ export const ProjectsGallery: React.FC = () => {
             </span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1a1a1a] dark:text-white tracking-tight leading-tight">
-            Verified Track
+            Proven Track
             <br />Record
           </h2>
           <p className="mt-4 text-[#666] dark:text-[#999] leading-relaxed">
@@ -84,11 +84,6 @@ export const ProjectsGallery: React.FC = () => {
               </div>
 
               <div className="p-5 space-y-2">
-                <div className="flex items-center gap-2 text-[11px] text-[#999]">
-                  <MapPin className="w-3 h-3 text-[#267365] dark:text-[#38b29b]" />
-                  <span>{proj.location}</span>
-                </div>
-
                 <h3 className="font-bold text-sm text-[#1a1a1a] dark:text-white leading-snug">
                   {proj.title}
                 </h3>
@@ -140,10 +135,8 @@ export const ProjectsGallery: React.FC = () => {
             <div className="p-6 space-y-4">
               <div>
                 <div className="flex items-center gap-2 text-xs text-[#267365] dark:text-[#38b29b] mb-1">
-                  <MapPin className="w-3.5 h-3.5" />
-                  <span>{activeProject.location}</span>
-                  <span className="text-[#ccc] dark:text-[#444]">·</span>
-                  <span className="text-[#999]">{activeProject.clientType}</span>
+                  <Building className="w-3.5 h-3.5" />
+                  <span>{activeProject.clientType}</span>
                 </div>
                 <h3 className="text-xl font-bold text-[#1a1a1a] dark:text-white">
                   {activeProject.title}

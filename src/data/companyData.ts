@@ -23,7 +23,6 @@ export interface ProjectItem {
   id: string;
   title: string;
   category: 'water' | 'solar' | 'treatment' | 'fire' | 'hvac';
-  location: string;
   image: string;
   clientType: string;
   description: string;
@@ -32,8 +31,9 @@ export interface ProjectItem {
 export const COMPANY_INFO = {
   name: "Elemech Solution One Member P.L.C.",
   shortName: "ELEMECH Solution",
+  tagline: "Electro-Mechanical System, Solar Water Pumping & Clean Energy Solution Provider",
   founded: "November 2024",
-  status: "Licensed Electro-Mechanical Engineering Contractor",
+  status: "Electro-Mechanical System, Solar Water Pumping & Clean Energy Solution Provider",
   headquarters: "Addis Ababa, Ethiopia",
   phones: [
     "+251 911 17 35 04",
@@ -62,13 +62,13 @@ export const DISCIPLINES: DisciplineItem[] = [
     category: "water",
     subtitle: "Hydraulic Engineering & Fluid Transfer",
     description: "High-performance booster skids, deep-well borehole submersibles, and automated pressure management systems for domestic, commercial, and industrial facilities.",
-    image: "/assets/images/water-pump.jpg",
+    image: "/assets/images/field/booster-pump-skid.jpg",
     features: [
-      "VFD constant-pressure booster pumps for multi-story buildings",
+      "Surface pumps & VFD constant-pressure booster sets",
       "Multi-stage deep-well borehole submersible pumps",
       "High-head construction & mining slurry dewatering pumps",
-      "In-line hydronic & chilled water circulation units",
-      "Intelligent control boards with phase loss & dry-run safety"
+      "In-line hydronic & chilled water circulation pumps",
+      "Intelligent pump control systems with phase-loss & dry-run protection"
     ],
     brands: ["Grundfos (Denmark)", "Pedrollo (Italy)", "Pentax (Italy)"],
     stats: "Up to 500 m³ / hr Flow Capacity"
@@ -79,13 +79,13 @@ export const DISCIPLINES: DisciplineItem[] = [
     category: "solar",
     subtitle: "Renewable Off-Grid & Hybrid Power",
     description: "Complete PV-driven water pumping stations eliminating ongoing diesel expenses for agricultural irrigation, livestock feeding, and off-grid community water access.",
-    image: "/assets/images/solar.jpg",
+    image: "/assets/images/field/solar-array-institutional.jpg",
     features: [
-      "Solar borehole & surface pumping systems with zero fuel cost",
-      "Tier-1 high-conversion monocrystalline PV modules",
-      "Precision MPPT charge controllers & pure sine-wave inverters",
-      "Lithium-iron-phosphate (LiFePO4) & Gel energy storage",
-      "Automated hybrid generator-to-solar synchronization switchgear"
+      "Solar borehole & surface water pumping systems",
+      "High-conversion monocrystalline solar panels (PV)",
+      "Precision MPPT solar charge controllers",
+      "Pure sine-wave & solar pumping inverters",
+      "Lithium-iron-phosphate (LiFePO4) & Gel solar batteries"
     ],
     brands: ["Lorentz (Germany)", "Longi (China)", "Copex", "Steca"],
     stats: "100% Zero Recurring Diesel Overhead"
@@ -99,10 +99,10 @@ export const DISCIPLINES: DisciplineItem[] = [
     image: "/assets/images/treatment.jpg",
     features: [
       "Commercial & industrial Reverse Osmosis (RO) plants",
-      "Ultrafiltration (UF) multi-barrier sediment & biological barriers",
-      "Ion-exchange water softening for boiler feed & scale prevention",
+      "Ultrafiltration (UF) & multi-barrier sediment removal",
+      "Ion-exchange water softening for scale prevention",
       "Automated chemical dosing & Ultraviolet (UV) disinfection",
-      "On-site laboratory water quality analysis & custom formulation"
+      "On-site water quality testing & laboratory analysis"
     ],
     brands: ["Elemech RO Systems", "Dow Filmtec Membranes"],
     stats: "TDS Reduction > 99.2%"
@@ -133,10 +133,10 @@ export const DISCIPLINES: DisciplineItem[] = [
     image: "/assets/images/hvac.jpg",
     features: [
       "Central Air Handling Units (AHUs) & chilled water fan coils",
-      "Galvanized sheet metal duct networks & linear diffusers",
-      "High-static industrial exhaust blowers & smoke spill fans",
+      "Galvanized sheet metal air ducts & linear diffusers",
+      "High-static industrial blowers, air filters & compressors",
       "Sterile HEPA air filtration for surgical theaters & cleanrooms",
-      "Microprocessor-driven VRF/VRV climate automation"
+      "Complete HVAC system design, automation & installation"
     ],
     brands: ["Elemech Air Solutions", "Carrier / Daikin Compatible"],
     stats: "Sterile Cleanroom ISO Class 5–8"
@@ -150,10 +150,10 @@ export const DISCIPLINES: DisciplineItem[] = [
     image: "/assets/images/generator.jpg",
     features: [
       "Silent & super-silent canopy diesel generators (15 kVA – 1,000+ kVA)",
-      "Automatic Transfer Switches (ATS) with mains-failure autostart",
+      "Automatic Transfer Switches (ATS) & industrial alternators",
       "Multi-generator synchronization & intelligent load shedding",
       "Bulk fuel storage systems, day tanks & transfer pumps",
-      "Comprehensive preventative maintenance & genuine parts overhaul"
+      "Turnkey generator installation & preventative maintenance"
     ],
     brands: ["Perkins (UK)", "Atlas Copco (Sweden)", "Kohler (USA)"],
     stats: "15 kVA to 1,000+ kVA Capacity"
@@ -178,25 +178,22 @@ export const PROJECTS: ProjectItem[] = [
     id: "proj-1",
     title: "Multi-Stage Booster Pumping Skid",
     category: "water",
-    location: "Addis Ababa, Ethiopia",
     clientType: "Commercial Hospitality (Hotel Complex)",
-    image: "/assets/images/water-pump.jpg",
+    image: "/assets/images/field/booster-pump-skid.jpg",
     description: "Triplex variable speed pressure boosting system ensuring constant potable water distribution across a multi-story hotel facility."
   },
   {
     id: "proj-2",
     title: "Deep-Well Solar Borehole Installation",
     category: "solar",
-    location: "Oromia Region, Ethiopia",
     clientType: "Humanitarian NGO & Community Access",
-    image: "/assets/images/solar.jpg",
+    image: "/assets/images/field/solar-array-rural.jpg",
     description: "Lorentz-powered 15 kWp solar pumping station providing clean drinking water for over 4,500 residents without recurring fuel overhead."
   },
   {
     id: "proj-3",
     title: "Industrial Reverse Osmosis (RO) Plant",
     category: "treatment",
-    location: "Bishoftu Industrial Corridor",
     clientType: "Agro-Processing & Bottling Facility",
     image: "/assets/images/treatment.jpg",
     description: "25,000 Liters/Day dual-stage membrane filtration unit delivering ultra-pure process water compliant with international food standards."
@@ -205,7 +202,6 @@ export const PROJECTS: ProjectItem[] = [
     id: "proj-4",
     title: "Certified Wet Fire Suppression Skid",
     category: "fire",
-    location: "Bole District, Addis Ababa",
     clientType: "High-Rise Commercial Office Tower",
     image: "/assets/images/firefighting.jpg",
     description: "NFPA-standard diesel main pump, electric auxiliary, and pressure-sustaining jockey pump assembly linked to building fire sprinkler network."
@@ -214,19 +210,17 @@ export const PROJECTS: ProjectItem[] = [
     id: "proj-5",
     title: "Mechanical Air Handling & Ventilation",
     category: "hvac",
-    location: "Addis Ababa, Ethiopia",
     clientType: "Government Ministry Complex",
     image: "/assets/images/hvac.jpg",
     description: "Centralized Air Handling Units (AHUs), galvanized ventilation ductwork, and HEPA filter banks engineered for maximum energy efficiency."
   },
   {
     id: "proj-6",
-    title: "Intelligent VFD Motor Control Center",
+    title: "Booster Control Panel & Tank Integration",
     category: "water",
-    location: "Addis Ababa, Ethiopia",
-    clientType: "Industrial Manufacturing Plant",
-    image: "/assets/images/control-board.jpg",
-    description: "Custom-built electrical panel featuring automated dry-run prevention, voltage spike protection, and SCADA monitoring integration."
+    clientType: "Industrial & Commercial Facility",
+    image: "/assets/images/field/booster-panel-tank.jpg",
+    description: "Custom-built electrical control panel paired with a triplex vertical multi-stage booster skid and stainless steel sectional water storage tank."
   }
 ];
 

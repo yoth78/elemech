@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
-import { ProfileModal } from "./components/ProfileModal";
 import { ScrollToTop } from "./components/ScrollToTop";
 
 import { HomePage } from "./pages/HomePage";
@@ -19,8 +18,6 @@ export function App() {
         window.matchMedia("(prefers-color-scheme: dark)").matches)
     );
   });
-
-  const [isProfileOpen, setIsProfileOpen] = useState(false);
 
   useEffect(() => {
     if (darkMode) {
@@ -41,13 +38,12 @@ export function App() {
         <Navbar
           darkMode={darkMode}
           setDarkMode={setDarkMode}
-          onOpenProfile={() => setIsProfileOpen(true)}
         />
 
         <main className="flex-grow">
           <Routes>
-            <Route path="/" element={<HomePage onOpenProfile={() => setIsProfileOpen(true)} />} />
-            <Route path="/about" element={<AboutPage onOpenProfile={() => setIsProfileOpen(true)} />} />
+            <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
             <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/contact" element={<ContactPage />} />
@@ -59,12 +55,7 @@ export function App() {
           </Routes>
         </main>
 
-        <Footer onOpenProfile={() => setIsProfileOpen(true)} />
-
-        <ProfileModal
-          isOpen={isProfileOpen}
-          onClose={() => setIsProfileOpen(false)}
-        />
+        <Footer />
       </div>
     </BrowserRouter>
   );

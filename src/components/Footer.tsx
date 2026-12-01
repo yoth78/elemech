@@ -1,13 +1,9 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, Globe, FileText, ArrowUp } from "lucide-react";
+import { Phone, Mail, MapPin, Globe, ArrowUp } from "lucide-react";
 import { COMPANY_INFO } from "@/data/companyData";
 
-interface FooterProps {
-  onOpenProfile: () => void;
-}
-
-export const Footer: React.FC<FooterProps> = ({ onOpenProfile }) => {
+export const Footer: React.FC = () => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -37,16 +33,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProfile }) => {
             </Link>
 
             <p className="text-xs text-[#888] leading-relaxed max-w-xs">
-              Licensed electro-mechanical engineering contractor headquartered in Addis Ababa. Water pumping, solar energy, water treatment, firefighting, HVAC, and generators.
+              {COMPANY_INFO.tagline} headquartered in Addis Ababa. Water pumping, solar energy, water treatment, firefighting, HVAC, and generators.
             </p>
-
-            <button
-              onClick={onOpenProfile}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[#333] dark:border-[#2a2f38] text-xs font-medium text-[#999] hover:text-white hover:border-[#38b29b] transition-colors"
-            >
-              <FileText className="w-3 h-3" />
-              <span>Company Profile</span>
-            </button>
           </div>
 
           {/* Navigation */}
@@ -116,7 +104,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProfile }) => {
             &copy; 2026 {COMPANY_INFO.name.replace(/\.$/, "")} All rights reserved.
           </div>
           <div className="flex items-center gap-6">
-            <span>Licensed Contractor · Addis Ababa, Ethiopia</span>
+            <span>Addis Ababa, Ethiopia</span>
             <button
               onClick={scrollToTop}
               className="w-7 h-7 rounded-lg border border-[#333] dark:border-[#2a2f38] flex items-center justify-center hover:border-[#38b29b] text-[#888] hover:text-white transition-colors"

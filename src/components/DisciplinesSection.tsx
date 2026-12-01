@@ -9,10 +9,10 @@ export const DisciplinesSection: React.FC = () => {
 
   const categories = [
     { id: "all", label: "All" },
-    { id: "water", label: "Water" },
-    { id: "solar", label: "Solar" },
-    { id: "treatment", label: "Treatment" },
-    { id: "fire", label: "Fire" },
+    { id: "water", label: "Water Pumps" },
+    { id: "solar", label: "Solar Energy" },
+    { id: "treatment", label: "Water Treatment" },
+    { id: "fire", label: "Firefighting" },
     { id: "hvac", label: "HVAC" },
     { id: "generator", label: "Power" },
   ];
@@ -90,7 +90,7 @@ export const DisciplinesSection: React.FC = () => {
 
                 {/* Features — clean list */}
                 <div className="space-y-1.5 pt-2 flex-grow">
-                  {item.features.slice(0, 3).map((feat, fIdx) => (
+                  {item.features.map((feat, fIdx) => (
                     <div key={fIdx} className="flex items-start gap-2 text-xs text-[#555] dark:text-[#999]">
                       <Check className="w-3.5 h-3.5 text-[#267365] dark:text-[#38b29b] mt-0.5 shrink-0" />
                       <span>{feat}</span>
@@ -98,10 +98,10 @@ export const DisciplinesSection: React.FC = () => {
                   ))}
                 </div>
 
-                {/* Brand + CTA */}
+                {/* Capacity + CTA */}
                 <div className="pt-3 border-t border-[#f0f0ea] dark:border-[#1e2530] flex items-center justify-between">
                   <span className="text-[10px] text-[#999] truncate max-w-[55%]">
-                    {item.brands.join(" · ")}
+                    {item.stats}
                   </span>
                   <button
                     onClick={() => setSelectedDiscipline(item)}
@@ -163,9 +163,9 @@ export const DisciplinesSection: React.FC = () => {
             </div>
 
             <div className="p-3 rounded-lg bg-[#f5f5f0] dark:bg-[#0a0e14] text-xs space-y-1">
-              <div className="font-semibold text-[#555] dark:text-[#999]">OEM Partners</div>
+              <div className="font-semibold text-[#555] dark:text-[#999]">System Benchmark</div>
               <div className="text-[#267365] dark:text-[#38b29b] font-medium">
-                {selectedDiscipline.brands.join(" · ")}
+                {selectedDiscipline.stats}
               </div>
             </div>
 

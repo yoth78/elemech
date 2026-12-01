@@ -1,18 +1,16 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Sun, Moon, Menu, X, ArrowRight, FileText } from "lucide-react";
+import { Sun, Moon, Menu, X, ArrowRight } from "lucide-react";
 import { COMPANY_INFO } from "@/data/companyData";
 
 interface NavbarProps {
   darkMode: boolean;
   setDarkMode: (val: boolean) => void;
-  onOpenProfile: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   darkMode,
   setDarkMode,
-  onOpenProfile,
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -84,16 +82,6 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Actions */}
         <div className="flex items-center gap-3 shrink-0">
-          {/* Profile Document trigger */}
-          <button
-            onClick={onOpenProfile}
-            className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#e0e0da] dark:border-[#2a2f38] text-xs font-medium text-[#555] dark:text-[#999] hover:border-[#267365] dark:hover:border-[#38b29b] transition-colors shrink-0"
-            title="Read Official Capabilities Document"
-          >
-            <FileText className="w-3.5 h-3.5" />
-            <span>Profile</span>
-          </button>
-
           {/* Theme Toggle */}
           <button
             onClick={() => setDarkMode(!darkMode)}
@@ -150,16 +138,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             })}
           </nav>
           <div className="pt-4 border-t border-[#e8e8e2] dark:border-[#1e2530] flex flex-col gap-3">
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenProfile();
-              }}
-              className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg border border-[#e0e0da] dark:border-[#2a2f38] text-sm font-medium text-[#555] dark:text-[#999]"
-            >
-              <FileText className="w-4 h-4" />
-              <span>Company Profile</span>
-            </button>
             <Link
               to="/contact"
               onClick={() => setMobileMenuOpen(false)}

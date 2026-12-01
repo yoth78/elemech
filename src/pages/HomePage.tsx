@@ -2,18 +2,15 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Wrench, Shield, Check, Calculator, Building2 } from "lucide-react";
 import { HeroSection } from "@/components/HeroSection";
+import { AboutSection } from "@/components/AboutSection";
 import { DISCIPLINES, BRANDS, PROJECTS } from "@/data/companyData";
 import { Marquee } from "@/components/ui/Marquee";
 
-interface HomePageProps {
-  onOpenProfile: () => void;
-}
-
-export const HomePage: React.FC<HomePageProps> = ({ onOpenProfile }) => {
+export const HomePage: React.FC = () => {
   return (
     <div>
       {/* Immersive Scandinavian Hero */}
-      <HeroSection onOpenProfile={onOpenProfile} />
+      <HeroSection />
 
       {/* Engineering Disciplines Teaser */}
       <section className="py-24 border-t border-[#e8e8e2] dark:border-[#1e2530]">
@@ -42,8 +39,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenProfile }) => {
             </Link>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
-            {DISCIPLINES.slice(0, 3).map((item) => (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {DISCIPLINES.map((item) => (
               <div
                 key={item.id}
                 className="group rounded-lg overflow-hidden border border-[#e8e8e2] dark:border-[#1e2530] bg-white dark:bg-[#111820] flex flex-col hover-lift"
@@ -63,12 +60,20 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenProfile }) => {
                   <h3 className="text-base font-bold text-[#1a1a1a] dark:text-white">
                     {item.title}
                   </h3>
-                  <p className="text-xs text-[#777] dark:text-[#888] leading-relaxed flex-grow">
+                  <p className="text-xs text-[#777] dark:text-[#888] leading-relaxed">
                     {item.description}
                   </p>
+                  <ul className="space-y-1.5 pt-1 flex-grow">
+                    {item.features.map((feat, fIdx) => (
+                      <li key={fIdx} className="flex items-start gap-2 text-xs text-[#555] dark:text-[#999]">
+                        <Check className="w-3.5 h-3.5 text-[#267365] dark:text-[#38b29b] mt-0.5 shrink-0" />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
                   <div className="pt-3 border-t border-[#f0f0ea] dark:border-[#1e2530] flex items-center justify-between">
-                    <span className="text-[10px] text-[#999] truncate max-w-[60%]">
-                      {item.brands.join(" · ")}
+                    <span className="text-[10px] text-[#999] truncate max-w-[65%]">
+                      {item.stats}
                     </span>
                     <Link
                       to="/gallery"
@@ -84,6 +89,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenProfile }) => {
           </div>
         </div>
       </section>
+
+      {/* About Us Section */}
+      <AboutSection />
 
       {/* Global Brands Marquee */}
       <section className="py-20 bg-[#f5f5f0] dark:bg-[#0a0e14] border-y border-[#e8e8e2] dark:border-[#1e2530]">
@@ -117,7 +125,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenProfile }) => {
         </div>
       </section>
 
-      {/* Verified Field Projects Highlights */}
+      {/* Field Projects Highlights */}
       <section className="py-24">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
@@ -157,9 +165,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenProfile }) => {
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                  <span className="absolute bottom-3 left-4 text-xs font-medium text-white/90">
-                    {proj.location}
-                  </span>
                 </div>
                 <div className="p-5 space-y-2">
                   <span className="text-[10px] font-semibold uppercase tracking-wider text-[#267365] dark:text-[#38b29b]">

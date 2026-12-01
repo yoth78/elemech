@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { MapPin, Building, ArrowRight, Camera, ZoomIn } from "lucide-react";
+import { Building, ArrowRight, ZoomIn } from "lucide-react";
 import { PROJECTS, ProjectItem, METRICS } from "@/data/companyData";
 
 export const ProjectsPage: React.FC = () => {
@@ -42,7 +42,7 @@ export const ProjectsPage: React.FC = () => {
           </span>
         </div>
         <h1 className="text-4xl sm:text-5xl font-extrabold text-[#1a1a1a] dark:text-white tracking-tight leading-tight">
-          Verified Field Installations
+          Commissioned Field Installations
           <br />& Case Studies
         </h1>
         <p className="mt-4 text-base sm:text-lg text-[#666] dark:text-[#999] max-w-3xl leading-relaxed">
@@ -85,10 +85,6 @@ export const ProjectsPage: React.FC = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                 <div className="absolute top-4 left-4 px-2.5 py-1 rounded text-[10px] font-semibold uppercase tracking-wider bg-black/60 text-white backdrop-blur-sm">
                   {proj.category}
-                </div>
-                <div className="absolute bottom-3 left-4 flex items-center gap-1.5 text-xs text-white font-medium">
-                  <MapPin className="w-3.5 h-3.5 text-[#38b29b]" />
-                  <span>{proj.location}</span>
                 </div>
               </div>
 
@@ -148,10 +144,8 @@ export const ProjectsPage: React.FC = () => {
             <div className="p-6 sm:p-8 space-y-4">
               <div>
                 <div className="flex items-center gap-2 text-xs text-[#267365] dark:text-[#38b29b] mb-1">
-                  <MapPin className="w-3.5 h-3.5" />
-                  <span>{activeProject.location}</span>
-                  <span className="text-[#ccc] dark:text-[#444]">·</span>
-                  <span className="text-[#999]">{activeProject.clientType}</span>
+                  <Building className="w-3.5 h-3.5" />
+                  <span>{activeProject.clientType}</span>
                 </div>
                 <h3 className="text-2xl font-bold text-[#1a1a1a] dark:text-white">
                   {activeProject.title}

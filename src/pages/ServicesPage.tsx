@@ -111,8 +111,8 @@ export const ServicesPage: React.FC = () => {
 
               <div className="pt-4 border-t border-[#f0f0ea] dark:border-[#1e2530] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="text-xs text-[#777]">
-                  <span className="font-semibold text-[#1a1a1a] dark:text-white">Authorized OEM Sourcing: </span>
-                  <span className="text-[#267365] dark:text-[#38b29b] font-medium">{item.brands.join(", ")}</span>
+                  <span className="font-semibold text-[#1a1a1a] dark:text-white">System Benchmark: </span>
+                  <span className="text-[#267365] dark:text-[#38b29b] font-medium">{item.stats}</span>
                 </div>
 
                 <div className="flex items-center gap-3">
